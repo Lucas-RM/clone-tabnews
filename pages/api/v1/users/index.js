@@ -1,7 +1,7 @@
 import { createRouter } from "next-connect";
 import controller from "infra/controller";
 import user from "models/user.js";
-import activation from "../../../../models/activation.js";
+import activation from "models/activation.js";
 
 const router = createRouter();
 
@@ -12,9 +12,6 @@ export default router.handler(controller.errorHandlers);
 async function postHandler(request, response) {
   const userInputValues = request.body;
   const newUser = await user.create(userInputValues);
-
-  // 1. Crair o Token de Ativação
-  // 2. Enviar esse Token por Email
 
   const activationToken = await activation.create(newUser.id);
   await activation.sendEmailToUser(newUser, activationToken);
