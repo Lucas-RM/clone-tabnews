@@ -185,8 +185,8 @@ async function validateUniqueUsername(username) {
   const results = await database.query({
     text: `
       SELECT  
-        users 
-      FROM 
+        username
+      FROM
         users
       WHERE
         LOWER(username) = LOWER($1)
@@ -206,8 +206,8 @@ async function validateUniqueEmail(email) {
   const results = await database.query({
     text: `
       SELECT  
-        users 
-      FROM 
+        email
+      FROM
         users
       WHERE
         LOWER(email) = LOWER($1)
